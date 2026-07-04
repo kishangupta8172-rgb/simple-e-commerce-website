@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}About | ShopEase{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="hero-panel">
+            <span class="pill">About ShopEase</span>
+            <h1 class="section-title">A complete internship-ready e-commerce experience.</h1>
+            <p>ShopEase combines modern UI, secure authentication, session-backed cart handling, order processing, and
+                Django admin management in a polished storefront.</p>
+            <div class="card-grid" style="margin-top:18px;">
+                <div class="card"><strong>Fast</strong>
+                    <p>Responsive browsing with clean product discovery.</p>
+                </div>
+                <div class="card"><strong>Secure</strong>
+                    <p>CSRF protection, hashing, validation, and ORM safety.</p>
+                </div>
+                <div class="card"><strong>Scalable</strong>
+                    <p>SQLite for development and MySQL-ready configuration for production.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

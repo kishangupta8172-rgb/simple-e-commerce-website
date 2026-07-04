@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | ShopEase{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="pill">User Dashboard</span>
+                <h1 class="section-title">Manage your account</h1>
+            </div>
+            <a class="btn btn-primary" href="{% url 'logout' %}">Logout</a>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h3>Profile Information</h3>
+                <form method="post" data-spinner>
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="profile">
+                    <div class="form-grid">
+                        <div>{{ profile_form.full_name.label_tag }} {{ profile_form.full_name }}</div>
+                        <div>{{ profile_form.email.label_tag }} {{ profile_form.email }}</div>
+                    </div>
+                    <button class="btn btn-primary" type="submit" style="margin-top:14px;">Save Profile</button>
+                </form>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Saved Addresses</h3>
+                {% for address in addresses %}
+                <div class="card" style="margin-bottom:10px;">
+                    <strong>{{ address.label }}</strong>
+                    <div class="muted">{{ address.full_name }}</div>
+                    <div>{{ address.address_line1 }}, {{ address.city }}, {{ address.state }}</div>
+                    <div>{{ address.country }} - {{ address.postal_code }}</div>
+                </div>
+                {% empty %}
+                <p class="muted">No saved addresses yet.</p>
+                {% endfor %}
+                <form method="post" data-spinner>
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="address">
+                    <div class="form-grid">
+                        <div>{{ address_form.label.label_tag }} {{ address_form.label }}</div>
+                        <div>{{ address_form.full_name.label_tag }} {{ address_form.full_name }}</div>
+                        <div>{{ address_form.phone.label_tag }} {{ address_form.phone }}</div>
+                        <div>{{ address_form.address_line1.label_tag }} {{ address_form.address_line1 }}</div>
+                        <div>{{ address_form.address_line2.label_tag }} {{ address_form.address_line2 }}</div>
+                        <div>{{ address_form.city.label_tag }} {{ address_form.city }}</div>
+                        <div>{{ address_form.state.label_tag }} {{ address_form.state }}</div>
+                        <div>{{ address_form.postal_code.label_tag }} {{ address_form.postal_code }}</div>
+                        <div>{{ address_form.country.label_tag }} {{ address_form.country }}</div>
+                        <label style="grid-column:1 / -1; display:flex; gap:10px; align-items:center;">{{
+                            address_form.is_default }} <span>Set as default address</span></label>
+                    </div>
+                    <button class="btn btn-secondary" type="submit" style="margin-top:14px;">Save Address</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="dashboard-grid" style="margin-top:22px;">
+            <div class="dashboard-card">
+                <h3>Order History</h3>
+                {% for order in orders %}
+                <div class="order-card" style="margin-bottom:10px;">
+                    <div class="card-actions">
+                        <strong>Order #{{ order.id }}</strong>
+                        <span class="pill">{{ order.status|title }}</span>
+                    </div>
+                    <div class="muted">Placed on {{ order.created_at|date:'M d, Y' }}</div>
+                    <div>Total: ₹{{ order.total_amount }}</div>
+                </div>
+                {% empty %}
+                <p class="muted">No orders yet.</p>
+                {% endfor %}
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Wishlist</h3>
+                {% for item in wishlist %}
+                <div class="card-actions" style="margin-bottom:10px;">
+                    <div>
+                        <strong>{{ item.product.name }}</strong>
+                        <div class="muted">₹{{ item.product.price }}</div>
+                    </div>
+                    <a class="btn btn-ghost" href="{{ item.product.get_absolute_url }}">Open</a>
+                </div>
+                {% empty %}
+                <p class="muted">Your wishlist is empty.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

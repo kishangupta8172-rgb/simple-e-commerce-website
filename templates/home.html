@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% block title %}ShopEase | Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container hero-panel">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <span class="ribbon">Modern E-Commerce Store</span>
+                <h1>Everything you need, curated with speed and trust.</h1>
+                <p>ShopEase is a professional Django storefront with authentication, cart persistence, checkout,
+                    wishlist, reviews, and admin operations built for internship submission and portfolio review.</p>
+                <div class="actions">
+                    <a class="btn btn-primary" href="{% url 'products' %}">Shop Now</a>
+                    <a class="btn btn-ghost" href="{% url 'register' %}">Create Account</a>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card"><strong>{{ stats.products }}</strong><span class="muted">Products</span>
+                    </div>
+                    <div class="stat-card"><strong>{{ stats.categories }}</strong><span class="muted">Categories</span>
+                    </div>
+                    <div class="stat-card"><strong>{{ stats.orders }}</strong><span class="muted">Orders</span></div>
+                </div>
+            </div>
+            <div class="hero-art">
+                <div>
+                    <span class="pill">Big deals, clean UX</span>
+                    <h2 style="margin:14px 0 6px; font-size:2rem;">Up to 40% off selected categories</h2>
+                    <p style="color:rgba(255,255,255,0.86); max-width: 380px;">Responsive design, smooth interactions,
+                        and production-minded structure.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="pill">Featured Products</span>
+                <h2 class="section-title">Top picks for your next order</h2>
+            </div>
+            <a class="btn btn-ghost" href="{% url 'products' %}">View all</a>
+        </div>
+        <div class="product-grid">
+            {% for product in featured_products %}
+            <article class="product-card">
+                <div class="thumb">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                    <img src="https://placehold.co/600x600/png?text=ShopEase" alt="{{ product.name }}">
+                    {% endif %}
+                </div>
+                <div class="body">
+                    <span class="ribbon">{{ product.category.name }}</span>
+                    <h3 class="card-title" style="font-size:1.1rem; margin-top:10px;">{{ product.name }}</h3>
+                    <p>{{ product.description|truncatewords:16 }}</p>
+                    <div class="card-actions">
+                        <span class="price">₹{{ product.price }}</span>
+                        <span class="rating">★ {{ product.rating }}</span>
+                    </div>
+                    <div class="product-actions" style="margin-top:14px;">
+                        <a class="btn btn-ghost" href="{{ product.get_absolute_url }}">Details</a>
+                        <form action="{% url 'add_to_cart' product.pk %}" method="post" data-add-to-cart>
+                            {% csrf_token %}
+                            <input type="hidden" name="quantity" value="1">
+                            <button class="btn btn-primary" type="submit">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+            {% empty %}
+            <div class="card">No products available yet.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container banner">
+        <div class="section-header" style="margin-bottom:0;">
+            <div>
+                <span class="pill">Discount Banner</span>
+                <h2 class="section-title" style="color:#fff;">Flat deals for first-time customers</h2>
+            </div>
+            <a class="btn btn-secondary" href="{% url 'products' %}">Browse Offers</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="pill">Categories</span>
+                <h2 class="section-title">Browse by category</h2>
+            </div>
+        </div>
+        <div class="card-grid">
+            {% for category in categories %}
+            <div class="card">
+                <div class="icon-box">{{ category.name|slice:":1" }}</div>
+                <h3>{{ category.name }}</h3>
+                <p>{{ category.description|default:"Handpicked items for this category." }}</p>
+                <span class="badge">{{ category.product_count }} products</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="pill">Customer Reviews</span>
+                <h2 class="section-title">What buyers say</h2>
+            </div>
+        </div>
+        <div class="card-grid">
+            {% for review in reviews %}
+            <div class="review-card">
+                <div class="review-meta">{{ review.user.full_name }} · {{ review.product.name }}</div>
+                <p>"{{ review.comment }}"</p>
+                <span class="rating">★ {{ review.rating }}</span>
+            </div>
+            {% empty %}
+            <div class="card">Customer reviews will appear here after the first orders.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="pill">Latest Arrivals</span>
+                <h2 class="section-title">Fresh inventory</h2>
+            </div>
+        </div>
+        <div class="product-grid">
+            {% for product in latest_products %}
+            <article class="product-card">
+                <div class="thumb">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                    <img src="https://placehold.co/600x600/png?text=ShopEase" alt="{{ product.name }}">
+                    {% endif %}
+                </div>
+                <div class="body">
+                    <h3 class="card-title" style="font-size:1.05rem;">{{ product.name }}</h3>
+                    <div class="card-actions">
+                        <span class="price">₹{{ product.price }}</span>
+                        <span class="rating">★ {{ product.rating }}</span>
+                    </div>
+                    <a class="btn btn-ghost" href="{{ product.get_absolute_url }}" style="margin-top:14px;">Open
+                        product</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

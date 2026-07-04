@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Register | ShopEase{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container auth-grid">
+        <div class="hero-panel">
+            <span class="pill">New customer</span>
+            <h1 class="section-title">Create your ShopEase account.</h1>
+            <p>Fast registration, secure authentication, and a personalized dashboard with order tracking.</p>
+        </div>
+        <div class="form-card">
+            <h2 style="margin-top:0;">Register</h2>
+            <form method="post" data-spinner>
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                <div class="form-grid">
+                    <div>{{ form.full_name.label_tag }} {{ form.full_name }}</div>
+                    <div>{{ form.username.label_tag }} {{ form.username }}</div>
+                    <div>{{ form.email.label_tag }} {{ form.email }}</div>
+                    <div>{{ form.password1.label_tag }} {{ form.password1 }}</div>
+                    <div style="grid-column:1 / -1;">{{ form.password2.label_tag }} {{ form.password2 }}</div>
+                </div>
+                <div class="form-actions" style="margin-top:16px;">
+                    <button class="btn btn-primary" type="submit">Create Account</button>
+                    <a class="btn btn-ghost" href="{% url 'login' %}">Already registered?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

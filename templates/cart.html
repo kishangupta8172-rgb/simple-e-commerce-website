@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Cart | ShopEase{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="pill">Shopping Cart</span>
+                <h1 class="section-title">Your selected items</h1>
+            </div>
+            <a class="btn btn-primary" href="{% url 'checkout' %}">Proceed to Checkout</a>
+        </div>
+
+        {% if items %}
+        <div class="checkout-grid">
+            <div class="summary-card">
+                {% for item in items %}
+                <div class="order-card" style="margin-bottom:14px;">
+                    <div class="card-actions" style="align-items:flex-start;">
+                        <div style="display:flex; gap:14px; align-items:center;">
+                            <div class="avatar">{{ item.product.name|slice:':1' }}</div>
+                            <div>
+                                <h3 style="margin:0;">{{ item.product.name }}</h3>
+                                <div class="muted">{{ item.product.category.name }}</div>
+                                <div class="price">₹{{ item.product.price }}</div>
+                            </div>
+                        </div>
+                        <form action="{% url 'remove_from_cart' item.product.pk %}" method="post" data-spinner>
+                            {% csrf_token %}
+                            <button class="btn btn-ghost" type="submit">Remove</button>
+                        </form>
+                    </div>
+                    <form action="{% url 'update_cart' item.product.pk %}" method="post" data-spinner
+                        class="card-actions" style="margin-top:16px;">
+                        {% csrf_token %}
+                        <div class="quantity">
+                            <button type="button" data-qty-minus data-target="#qty-{{ item.product.pk }}">-</button>
+                            <input id="qty-{{ item.product.pk }}" name="quantity" type="number" min="1"
+                                value="{{ item.quantity }}">
+                            <button type="button" data-qty-plus data-target="#qty-{{ item.product.pk }}">+</button>
+                        </div>
+                        <button class="btn btn-primary" type="submit">Update Quantity</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+
+            <aside class="summary-card">
+                <h3 style="margin-top:0;">Order Summary</h3>
+                <div class="summary-grid">
+                    <div><span class="muted">Subtotal</span><strong>₹{{ subtotal }}</strong></div>
+                    <div><span class="muted">Tax</span><strong>₹{{ tax }}</strong></div>
+                    <div><span class="muted">Shipping</span><strong>₹{{ shipping }}</strong></div>
+                    <div><span class="muted">Grand Total</span><strong>₹{{ grand_total }}</strong></div>
+                </div>
+                <a class="btn btn-secondary" href="{% url 'checkout' %}"
+                    style="margin-top:18px; display:inline-block;">Checkout Now</a>
+            </aside>
+        </div>
+        {% else %}
+        <div class="card">Your cart is empty. Explore products and add your favorites.</div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

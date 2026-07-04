@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Contact | ShopEase{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container checkout-grid">
+        <div class="hero-panel">
+            <span class="pill">Contact Us</span>
+            <h1 class="section-title">Need help with your order?</h1>
+            <p>Reach out for product questions, order updates, or internship project clarifications.</p>
+        </div>
+        <div class="form-card">
+            <form method="post" data-spinner>
+                {% csrf_token %}
+                <div class="form-grid">
+                    <div>{{ form.full_name.label_tag }} {{ form.full_name }}</div>
+                    <div>{{ form.email.label_tag }} {{ form.email }}</div>
+                    <div>{{ form.subject.label_tag }} {{ form.subject }}</div>
+                    <div style="grid-column:1 / -1;">{{ form.message.label_tag }} {{ form.message }}</div>
+                </div>
+                <button class="btn btn-primary" type="submit" style="margin-top:16px;">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

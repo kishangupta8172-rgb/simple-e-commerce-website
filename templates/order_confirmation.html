@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Order Confirmation | ShopEase{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="hero-panel">
+            <span class="pill">Order Confirmed</span>
+            <h1 class="section-title">Thank you for your order, {{ order.full_name }}.</h1>
+            <p>Your order has been created successfully and is now tracked in the system.</p>
+            <div class="summary-grid" style="margin-top:18px;">
+                <div><span class="muted">Order ID</span><strong>#{{ order.id }}</strong></div>
+                <div><span class="muted">Status</span><strong>{{ order.status|title }}</strong></div>
+                <div><span class="muted">Total</span><strong>₹{{ order.total_amount }}</strong></div>
+                <div><span class="muted">Payment</span><strong>{{ order.payment_method|title }}</strong></div>
+            </div>
+            <div class="actions" style="margin-top:18px;">
+                <a class="btn btn-primary" href="{% url 'dashboard' %}">Go to Dashboard</a>
+                <a class="btn btn-ghost" href="{% url 'products' %}">Continue Shopping</a>
+            </div>
+        </div>
+
+        <div class="dashboard-card" style="margin-top:22px;">
+            <h3>Order Items</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order.items.all %}
+                        <tr>
+                            <td>{{ item.product.name }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>₹{{ item.price }}</td>
+                            <td>₹{{ item.total_price }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

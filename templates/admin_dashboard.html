@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard | ShopEase{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="pill">Admin Dashboard</span>
+                <h1 class="section-title">Store statistics and operations</h1>
+            </div>
+            <a class="btn btn-primary" href="/admin/">Open Django Admin</a>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card"><strong>{{ stats.products }}</strong><span class="muted">Products</span></div>
+            <div class="stat-card"><strong>{{ stats.users }}</strong><span class="muted">Users</span></div>
+            <div class="stat-card"><strong>{{ stats.orders }}</strong><span class="muted">Orders</span></div>
+            <div class="stat-card"><strong>₹{{ stats.revenue }}</strong><span class="muted">Revenue</span></div>
+        </div>
+
+        <div class="dashboard-grid" style="margin-top:22px;">
+            <div class="dashboard-card">
+                <h3>Order Status</h3>
+                <div class="summary-grid">
+                    <div><span class="muted">Pending</span><strong>{{ stats.pending }}</strong></div>
+                    <div><span class="muted">Processing</span><strong>{{ stats.processing }}</strong></div>
+                    <div><span class="muted">Shipped</span><strong>{{ stats.shipped }}</strong></div>
+                    <div><span class="muted">Delivered</span><strong>{{ stats.delivered }}</strong></div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Low Stock Products</h3>
+                {% for product in low_stock_products %}
+                <div class="card-actions" style="margin-bottom:10px;">
+                    <div>
+                        <strong>{{ product.name }}</strong>
+                        <div class="muted">Stock: {{ product.stock }}</div>
+                    </div>
+                    <a class="btn btn-ghost" href="/admin/store/product/{{ product.id }}/change/">Edit</a>
+                </div>
+                {% empty %}
+                <p class="muted">No low stock warnings.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="dashboard-card" style="margin-top:22px;">
+            <h3>Recent Orders</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>Customer</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in recent_orders %}
+                        <tr>
+                            <td>#{{ order.id }}</td>
+                            <td>{{ order.full_name }}</td>
+                            <td>{{ order.status|title }}</td>
+                            <td>₹{{ order.total_amount }}</td>
+                            <td>{{ order.created_at|date:'M d, Y' }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5">No orders yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
